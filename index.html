@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civic Alignment Platform</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --secondary: #10b981;
+      --secondary-light: #ecfdf5;
+      --accent: #7c3aed;
+      --neutral-50: #f9fafb;
+      --neutral-100: #f3f4f6;
+      --neutral-200: #e5e7eb;
+      --neutral-300: #d1d5db;
+      --neutral-400: #9ca3af;
+      --neutral-500: #6b7280;
+      --neutral-700: #374151;
+      --neutral-900: #111827;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--neutral-50);
+      color: var(--neutral-900);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--neutral-200);
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nav-logo .logo-icon {
+      width: 32px; height: 32px;
+      background: var(--primary);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: 1rem;
+    }
+    .nav-pill {
+      background: var(--neutral-100);
+      color: var(--neutral-500);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* PAGES */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* LANDING */
+    .landing-hero {
+      min-height: calc(100vh - 60px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      text-align: center;
+      background: linear-gradient(160deg, #eff6ff 0%, #f0fdf4 60%, #fdf4ff 100%);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--neutral-200);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      color: var(--neutral-500);
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+    .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--secondary); }
+    h1.hero-title {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--neutral-900);
+      max-width: 720px;
+      margin-bottom: 20px;
+    }
+    h1.hero-title span { color: var(--primary); }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--neutral-500);
+      max-width: 560px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 64px; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--neutral-700);
+      border: 1px solid var(--neutral-200);
+      border-radius: 10px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+    .stats-row {
+      display: flex;
+      gap: 48px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 0.82rem; color: var(--neutral-500); margin-top: 2px; }
+
+    /* ABOUT SECTION */
+    .about-section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+    .about-section h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 12px; }
+    .about-section p { color: var(--neutral-500); line-height: 1.7; margin-bottom: 16px; }
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+    }
+    .pillar-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .pillar h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+    .pillar p { font-size: 0.82rem; color: var(--neutral-500); }
+
+    /* LOCALE PAGE */
+    .page-container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+    .step {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .step.done { background: var(--secondary); color: #fff; }
+    .step.active { background: var(--primary); color: #fff; }
+    .step.pending { background: var(--neutral-200); color: var(--neutral-500); }
+    .step-line { flex: 1; height: 2px; background: var(--neutral-200); }
+    .step-line.done { background: var(--secondary); }
+    .page-title { font-size: 1.7rem; font-weight: 700; margin-bottom: 8px; }
+    .page-subtitle { color: var(--neutral-500); margin-bottom: 32px; line-height: 1.5; }
+
+    .locale-detect-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+    }
+    .locale-detect-banner .loc-icon { font-size: 1.3rem; }
+    .locale-detect-banner strong { color: var(--primary); }
+
+    .locale-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .locale-card {
+      background: #fff;
+      border: 2px solid var(--neutral-200);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+    }
+    .locale-card:hover { border-color: var(--primary); }
+    .locale-card.selected { border-color: var(--primary); background: var(--primary-light); }
+    .locale-card .flag { font-size: 1.6rem; margin-bottom: 8px; }
+    .locale-card .locale-name { font-weight: 600; font-size: 0.95rem; }
+    .locale-card .locale-desc { font-size: 0.78rem; color: var(--neutral-500); margin-top: 2px; }
+    .locale-card .badge-tag {
+      display: inline-block;
+      background: var(--secondary-light);
+      color: var(--secondary);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-top: 6px;
+    }
+
+    /* QUIZ PAGE */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .quiz-progress-text { font-size: 0.85rem; color: var(--neutral-500); }
+    .progress-bar {
+      height: 6px;
+      background: var(--neutral-200);
+      border-radius: 20px;
+      margin-bottom: 36px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 20px;
+      transition: width 0.4s ease;
+    }
+
+    .question-card {
+      background: #fff;
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .question-topic {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--neutral-100);
+      color: var(--neutral-500);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      color: var(--neutral-900);
+    }
+    .question-explain {
+      font-size: 0.83rem;
+      color: var(--neutral-500);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      padding: 10px 14px;
+      background: var(--neutral-50);
+      border-left: 3px solid var(--neutral-300);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .answer-scale {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .answer-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 2px solid var(--neutral-200);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.92rem;
+    }
+    .answer-option:hover { border-color: var(--primary); background: var(--primary-light); }
+    .answer-option.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary); font-weight: 600; }
+    .answer-option .opt-dot {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--neutral-300);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    .answer-option.selected .opt-dot { border-color: var(--primary); background: var(--primary); }
+    .answer-option.selected .opt-dot::after {
+      content: '✓';
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+    }
+
+    .quiz-skip-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .btn-skip {
+      background: none;
+      border: 1px solid var(--neutral-200);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 0.83rem;
+      color: var(--neutral-500);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-skip:hover { border-color: var(--neutral-400); color: var(--neutral-700); }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-back {
+      background: none;
+      border: 1px solid var(--neutral-200);
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 0.92rem;
+      color: var(--neutral-500);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-back:hover { border-color: var(--neutral-400); color: var(--neutral-700); }
+    .btn-next {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 28px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-next:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-next:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* RESULTS PAGE */
+    .results-header {
+      text-align: center;
+      padding: 40px 24px 0;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .results-header .big-icon { font-size: 3rem; margin-bottom: 12px; }
+    .results-header h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 8px; }
+    .results-header p { color: var(--neutral-500); font-size: 1rem; line-height: 1.5; }
+
+    .results-body { max-width: 720px; margin: 0 auto; padding: 32px 24px 64px; }
+
+    .top-match-card {
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .top-match-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+    .top-match-label { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8; margin-bottom: 8px; }
+    .top-match-name { font-size: 1.6rem; font-weight: 800; margin-bottom: 4px; }
+    .top-match-party { font-size: 0.9rem; opacity: 0.85; margin-bottom: 16px; }
+    .top-match-score { font-size: 3rem; font-weight: 900; line-height: 1; }
+    .top-match-score span { font-size: 1.2rem; font-weight: 400; opacity: 0.8; }
+
+    .candidates-grid { display: flex; flex-direction: column; gap: 14px; }
+    .candidate-card {
+      background: #fff;
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .candidate-card:hover { border-color: var(--primary); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .cand-row1 { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .cand-info { display: flex; align-items: center; gap: 12px; }
+    .cand-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .cand-name { font-weight: 700; font-size: 1rem; }
+    .cand-party { font-size: 0.8rem; color: var(--neutral-500); margin-top: 1px; }
+    .cand-score { text-align: right; }
+    .cand-pct { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .cand-pct-label { font-size: 0.72rem; color: var(--neutral-400); }
+
+    .alignment-bar {
+      height: 8px;
+      background: var(--neutral-100);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .alignment-fill {
+      height: 100%;
+      border-radius: 20px;
+      transition: width 1s ease;
+    }
+
+    .issue-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .issue-chip {
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid;
+      font-weight: 500;
+    }
+    .chip-match { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .chip-partial { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .chip-miss { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+
+    .results-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .btn-share {
+      flex: 1;
+      min-width: 140px;
+      background: var(--secondary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-share:hover { background: #059669; }
+    .btn-retry {
+      flex: 1;
+      min-width: 140px;
+      background: #fff;
+      color: var(--neutral-700);
+      border: 1px solid var(--neutral-200);
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-retry:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* MODAL */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 580px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.25s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-header {
+      padding: 24px 24px 16px;
+      border-bottom: 1px solid var(--neutral-200);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .modal-close {
+      background: var(--neutral-100);
+      border: none;
+      border-radius: 8px;
+      width: 32px; height: 32px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--neutral-500);
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .modal-close:hover { background: var(--neutral-200); }
+    .modal-body { padding: 20px 24px 28px; }
+
+    .policy-section { margin-bottom: 20px; }
+    .policy-section h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--neutral-500);
+      margin-bottom: 12px;
+    }
+    .policy-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--neutral-100);
+    }
+    .policy-row:last-child { border-bottom: none; }
+    .policy-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+    .policy-issue { font-size: 0.82rem; font-weight: 600; margin-bottom: 2px; }
+    .policy-stance { font-size: 0.8rem; color: var(--neutral-500); line-height: 1.4; }
+    .match-indicator {
+      margin-left: auto;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .match-yes { background: #ecfdf5; color: #065f46; }
+    .match-partial { background: #fffbeb; color: #92400e; }
+    .match-no { background: #fef2f2; color: #991b1b; }
+
+    /* SHARE TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--neutral-900);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      z-index: 300;
+      transition: transform 0.3s ease;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ABOUT MODAL */
+    .about-modal-content { padding: 24px; }
+    .about-modal-content h3 { margin-bottom: 12px; font-size: 1.2rem; }
+    .about-modal-content p { font-size: 0.9rem; color: var(--neutral-500); line-height: 1.7; margin-bottom: 12px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 540px) {
+      .locale-grid { grid-template-columns: 1fr; }
+      .stats-row { gap: 28px; }
+      .hero-btns { flex-direction: column; align-items: center; }
+    }
+
+    /* Scroll anchors */
+    #about { scroll-margin-top: 70px; }
+
+    /* Accessibility focus styles */
+    button:focus-visible, .locale-card:focus-visible, .answer-option:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="goHome()">
+    <div class="logo-icon">&#9878;</div>
+    CivicAlign
+  </div>
+  <span class="nav-pill">Nonpartisan</span>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== PAGE: LANDING ===== -->
+<div class="page active" id="page-landing">
+  <div class="landing-hero">
+    <div class="badge">
+      <span class="dot"></span>
+      Free &middot; Private &middot; Nonpartisan
+    </div>
+    <h1 class="hero-title">Vote for Your <span>Values</span>,<br>Not Just Your Party</h1>
+    <p class="hero-sub">
+      Answer a short questionnaire about issues that matter to you.
+      We'll match you with candidates whose policy positions align with your views &mdash; across all parties.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="startQuiz()">Start My Alignment Quiz &rarr;</button>
+      <button class="btn-secondary" onclick="scrollToAbout()">How It Works</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">2 min</div>
+        <div class="stat-label">Average quiz time</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Anonymous by default</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">All parties</div>
+        <div class="stat-label">Compared fairly</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-section" id="about">
+    <h2>How CivicAlign Works</h2>
+    <p>
+      We believe voting should be about <strong>issues</strong>, not identity. CivicAlign guides you through a plain-language policy questionnaire, then uses a transparent matching algorithm to show you which candidates genuinely represent your priorities &mdash; regardless of party.
+    </p>
+    <p>
+      No account required. No personal data stored. No political agenda.
+    </p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-icon">&#128221;</div>
+        <h4>Take the Quiz</h4>
+        <p>Answer questions on housing, healthcare, climate, and more in plain language.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">&#9878;</div>
+        <h4>See Your Matches</h4>
+        <p>Our algorithm compares your answers against each candidate's verified policy positions.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">&#128269;</div>
+        <h4>Explore & Decide</h4>
+        <p>Drill into candidate profiles and understand exactly why they matched (or didn't).</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">&#128100;</div>
+        <h4>Vote with Confidence</h4>
+        <p>Head to the polls knowing your choice reflects your actual values.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: LOCALE ===== -->
+<div class="page" id="page-locale">
+  <div class="page-container">
+    <div class="step-indicator">
+      <div class="step active">1</div>
+      <div class="step-line"></div>
+      <div class="step pending">2</div>
+      <div class="step-line"></div>
+      <div class="step pending">3</div>
+    </div>
+    <h2 class="page-title">Where are you voting?</h2>
+    <p class="page-subtitle">We'll load the candidates and ballot issues relevant to your voting jurisdiction.</p>
+
+    <div class="locale-detect-banner">
+      <span class="loc-icon">&#128205;</span>
+      <span>We detected your location as <strong>United Kingdom</strong>. Confirm below or choose a different region.</span>
+    </div>
+
+    <div class="locale-grid" id="localeGrid">
+      <div class="locale-card selected" data-locale="london" onclick="selectLocale(this)" tabindex="0">
+        <div class="flag">&#127468;&#127463;</div>
+        <div class="locale-name">London, UK</div>
+        <div class="locale-desc">Local & national elections</div>
+        <span class="badge-tag">Detected</span>
+      </div>
+      <div class="locale-card" data-locale="manchester" onclick="selectLocale(this)" tabindex="0">
+        <div class="flag">&#127468;&#127463;</div>
+        <div class="locale-name">Manchester, UK</div>
+        <div class="locale-desc">Greater Manchester elections</div>
+      </div>
+      <div class="locale-card" data-locale="nyc" onclick="selectLocale(this)" tabindex="0">
+        <div class="flag">&#127482;&#127480;</div>
+        <div class="locale-name">New York, USA</div>
+        <div class="locale-desc">State & local elections</div>
+      </div>
+      <div class="locale-card" data-locale="berlin" onclick="selectLocale(this)" tabindex="0">
+        <div class="flag">&#127465;&#127466;</div>
+        <div class="locale-name">Berlin, Germany</div>
+        <div class="locale-desc">Federal & state elections</div>
+        <span class="badge-tag">Coming soon</span>
+      </div>
+    </div>
+
+    <button class="btn-primary" style="width:100%;" onclick="goToQuiz()">Confirm Location &rarr;</button>
+  </div>
+</div>
+
+<!-- ===== PAGE: QUIZ ===== -->
+<div class="page" id="page-quiz">
+  <div class="page-container">
+    <div class="step-indicator">
+      <div class="step done">&#10003;</div>
+      <div class="step-line done"></div>
+      <div class="step active">2</div>
+      <div class="step-line"></div>
+      <div class="step pending">3</div>
+    </div>
+
+    <div class="quiz-header">
+      <div class="quiz-progress-text" id="progressText">Question 1 of 8</div>
+      <div class="quiz-progress-text" id="sectionText">Housing</div>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+    </div>
+
+    <div class="question-card" id="questionCard">
+      <!-- injected by JS -->
+    </div>
+
+    <div class="quiz-skip-bar">
+      <button class="btn-skip" onclick="skipQuestion()">Skip this question</button>
+      <button class="btn-skip" onclick="markUnsure()">Not sure</button>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="btn-back" onclick="prevQuestion()" id="btnBack">&#8592; Back</button>
+      <button class="btn-next" onclick="nextQuestion()" id="btnNext" disabled>Next &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: RESULTS ===== -->
+<div class="page" id="page-results">
+  <div class="results-header">
+    <div class="big-icon">&#127881;</div>
+    <h2>Your Candidate Matches</h2>
+    <p>Based on your answers, here's how London candidates align with your values. Click any card to see why.</p>
+  </div>
+
+  <div class="results-body">
+    <div id="topMatchCard"></div>
+    <div id="candidatesGrid" class="candidates-grid"></div>
+
+    <div class="results-actions">
+      <button class="btn-share" onclick="shareResults()">&#128279; Share My Results</button>
+      <button class="btn-retry" onclick="retakeQuiz()">&#8635; Retake Quiz</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CANDIDATE DETAIL MODAL ===== -->
+<div class="modal-backdrop" id="candidateModal" onclick="closeModalOutside(event)">
+  <div class="modal" id="modalContent">
+    <div class="modal-header">
+      <div>
+        <div id="modalCandName" style="font-size:1.3rem;font-weight:800;"></div>
+        <div id="modalCandParty" style="font-size:0.88rem;color:var(--neutral-500);margin-top:3px;"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">&#10005;</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA MODEL
+// ============================================================
+const QUESTIONS = [
+  {
+    id: 'q1', topic: 'Housing', icon: '🏠',
+    text: 'Should the government build significantly more affordable social housing?',
+    explain: 'Social housing is government-funded rental accommodation offered at below-market rates. The UK has a significant waiting list for social housing, particularly in London.',
+    options: ['Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree']
+  },
+  {
+    id: 'q2', topic: 'Healthcare', icon: '🏥',
+    text: 'Should NHS funding be increased, even if it requires higher taxes?',
+    explain: 'The National Health Service provides free-at-point-of-use healthcare. Funding pressures have led to waiting list backlogs and GP shortages across England.',
+    options: ['Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree']
+  },
+  {
+    id: 'q3', topic: 'Climate', icon: '🌱',
+    text: 'Should the UK set a legally binding net zero target of 2035, earlier than the current 2050 goal?',
+    explain: 'Net zero means balancing greenhouse gas emissions with removals. The current UK target is 2050; some parties argue this needs to be brought forward to address climate urgency.',
+    options: ['Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree']
+  },
+  {
+    id: 'q4', topic: 'Transport', icon: '🚇',
+    text: 'Should public transport in London be made free for all under-25s?',
+    explain: 'Currently, under-18s travel free on London buses and trams with an Oyster card. Extending this to 25 would benefit young workers and students but would require additional public funding.',
+    options: ['Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree']
+  },
+  {
+    id: 'q5', topic: 'Economy', icon: '💼',
+    text: 'Should large corporations pay higher taxes to fund improved public services?',
+    explain: 'Corporation tax in the UK is currently 25%. Debates continue about whether increasing it drives away investment or is a fair contribution from profitable businesses.',
+    options: ['Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree']
+  },
+  {
+    id: 'q6', topic: 'Education', icon: '🎓',
+    text: 'Should university tuition fees be abolished and higher education be free?',
+    explain: 'UK students currently pay up to £9,250 per year in tuition fees, with repayment linked to earnings. Scotland offers free tuition to Scottish-domiciled students.',
+    options: ['Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree']
+  },
+  {
+    id: 'q7', topic: 'Immigration', icon: '🌍',
+    text: 'Should the UK adopt a more open and accessible immigration policy?',
+    explain: 'Post-Brexit immigration policy uses a points-based system. Debates focus on labour shortages, cultural enrichment, and public service strain.',
+    options: ['Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree']
+  },
+  {
+    id: 'q8', topic: 'Democracy', icon: '🗳️',
+    text: 'Should the UK introduce proportional representation to replace the current first-past-the-post voting system?',
+    explain: 'First-past-the-post means the candidate with the most votes wins the seat, even without a majority. Proportional representation allocates seats more closely to vote share.',
+    options: ['Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree']
+  }
+];
+
+// Candidate positions: 0 = Strongly Agree, 2 = Neutral, 4 = Strongly Disagree
+const CANDIDATES = [
+  {
+    id: 'c1',
+    name: 'Maya Osei',
+    party: 'Green Alliance',
+    color: '#16a34a',
+    emoji: 'M',
+    positions: { q1: 0, q2: 0, q3: 0, q4: 0, q5: 0, q6: 0, q7: 1, q8: 0 },
+    bio: 'Maya Osei is a community organiser turned politician who has campaigned on social and environmental justice for over a decade in Hackney.',
+    policies: {
+      'Housing': 'Commit to 100,000 new social homes by 2028, with rent caps on private landlords.',
+      'Healthcare': 'Ring-fenced NHS funding increase of 4% annually, funded by wealth tax on assets over £2m.',
+      'Climate': 'Legally binding 2035 net zero target, ban on new fossil fuel infrastructure.',
+      'Transport': 'Free public transport for all under-25s, expanded cycling and pedestrian infrastructure.',
+      'Economy': 'Progressive corporation tax of 28%, windfall taxes on energy companies.',
+      'Education': 'Abolish tuition fees, restore maintenance grants, nationalise student debt.',
+      'Immigration': 'Humanitarian visa expansion, restore free movement with EU.',
+      'Democracy': 'Full proportional representation via Single Transferable Vote.'
+    }
+  },
+  {
+    id: 'c2',
+    name: 'James Patel',
+    party: 'Labour Forward',
+    color: '#dc2626',
+    emoji: 'J',
+    positions: { q1: 1, q2: 1, q3: 2, q4: 2, q5: 1, q6: 2, q7: 2, q8: 3 },
+    bio: 'James Patel is a former NHS administrator who entered politics to fix the systemic issues he witnessed firsthand in public healthcare delivery.',
+    policies: {
+      'Housing': 'Build 40,000 affordable homes annually, strengthen renters\' rights legislation.',
+      'Healthcare': 'Increase NHS budget by £8bn over five years, reduce waiting lists to pre-2020 levels.',
+      'Climate': 'Maintain 2050 net zero target, invest in green jobs and transition support.',
+      'Transport': 'Free travel for under-18s, discounted rates for 18-25, expand rail investment.',
+      'Economy': 'Maintain 25% corporation tax, close avoidance loopholes, invest in growth sectors.',
+      'Education': 'Reduce fees to £3,000, expand bursaries for disadvantaged students.',
+      'Immigration': 'Streamlined skills-based immigration, seasonal worker visa expansion.',
+      'Democracy': 'Review electoral system via citizens\' assembly, no immediate change.'
+    }
+  },
+  {
+    id: 'c3',
+    name: 'Sarah Clarke',
+    party: 'Liberal Voice',
+    color: '#d97706',
+    emoji: 'S',
+    positions: { q1: 1, q2: 1, q3: 1, q4: 1, q5: 2, q6: 3, q7: 1, q8: 0 },
+    bio: 'Sarah Clarke is a barrister who has focused her campaign on civil liberties, democratic reform, and evidence-based climate policy.',
+    policies: {
+      'Housing': 'Release more land for development, reform planning laws, build 60,000 mixed-tenure homes.',
+      'Healthcare': 'Increase NHS funding while introducing independent efficiency review and modernisation.',
+      'Climate': '2038 net zero target, major renewable energy investment, green finance incentives.',
+      'Transport': 'Free transport for under-21s, investment in EV infrastructure.',
+      'Economy': 'Competitive corporation tax at 23%, focus on SME support and innovation.',
+      'Education': 'Cap fees at £5,000, introduce Graduate Premium income-linked contribution.',
+      'Immigration': 'Open, fair immigration policy aligned with economic and humanitarian needs.',
+      'Democracy': 'Introduce Proportional Representation, elected House of Lords.'
+    }
+  },
+  {
+    id: 'c4',
+    name: 'Robert Whitfield',
+    party: 'Conservative Reform',
+    color: '#1d4ed8',
+    emoji: 'R',
+    positions: { q1: 3, q2: 3, q3: 4, q4: 4, q5: 3, q6: 4, q7: 4, q8: 4 },
+    bio: 'Robert Whitfield is a former businessman who advocates for lower taxes, deregulation, and reduced public spending to stimulate private sector growth.',
+    policies: {
+      'Housing': 'Deregulate planning to unlock private sector housebuilding, reduce stamp duty.',
+      'Healthcare': 'Maintain current NHS funding, incentivise private sector partnerships to reduce waiting lists.',
+      'Climate': 'Pragmatic approach to net zero, prioritise energy security over 2050 deadline.',
+      'Transport': 'Oppose free transport schemes, focus on infrastructure investment via private finance.',
+      'Economy': 'Reduce corporation tax to 20% to attract international investment.',
+      'Education': 'Maintain current fee structure, expand skills and apprenticeship programmes.',
+      'Immigration': 'Strict net migration target, prioritise high-skilled workers only.',
+      'Democracy': 'Retain first-past-the-post system, strong and decisive government.'
+    }
+  }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  locale: 'london',
+  currentQ: 0,
+  answers: {},  // q_id -> option index (0-4) or null
+  results: []
+};
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goHome() { showPage('landing'); }
+function scrollToAbout() {
+  const el = document.getElementById('about');
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+function startQuiz() { showPage('locale'); }
+
+function selectLocale(card) {
+  if (card.querySelector('.badge-tag') && card.querySelector('.badge-tag').textContent === 'Coming soon') {
+    showToast('This locale is coming soon. Select another region.');
+    return;
+  }
+  document.querySelectorAll('.locale-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  state.locale = card.dataset.locale;
+}
+
+function goToQuiz() {
+  state.currentQ = 0;
+  state.answers = {};
+  showPage('quiz');
+  renderQuestion();
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+function renderQuestion() {
+  const q = QUESTIONS[state.currentQ];
+  const total = QUESTIONS.length;
+  const pct = (state.currentQ / total) * 100;
+
+  document.getElementById('progressText').textContent = `Question ${state.currentQ + 1} of ${total}`;
+  document.getElementById('sectionText').textContent = `${q.icon} ${q.topic}`;
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  const selectedAns = state.answers[q.id];
+  const hasAnswer = selectedAns !== undefined && selectedAns !== null;
+  document.getElementById('btnNext').disabled = !hasAnswer;
+  document.getElementById('btnBack').disabled = state.currentQ === 0;
+
+  const opts = q.options.map((opt, i) => `
+    <div class="answer-option ${selectedAns === i ? 'selected' : ''}"
+         onclick="selectAnswer(${i})" tabindex="0"
+         onkeydown="if(event.key==='Enter')selectAnswer(${i})">
+      <div class="opt-dot"></div>
+      ${opt}
+    </div>
+  `).join('');
+
+  document.getElementById('questionCard').innerHTML = `
+    <div class="question-topic">${q.icon} ${q.topic}</div>
+    <div class="question-text">${q.text}</div>
+    <div class="question-explain">${q.explain}</div>
+    <div class="answer-scale">${opts}</div>
+  `;
+
+  // Handle "skipped" or "unsure"
+  if (selectedAns === 'skip') {
+    document.getElementById('btnNext').disabled = false;
+  } else if (selectedAns === 'unsure') {
+    document.getElementById('btnNext').disabled = false;
+  }
+}
+
+function selectAnswer(idx) {
+  const q = QUESTIONS[state.currentQ];
+  state.answers[q.id] = idx;
+  renderQuestion();
+}
+
+function skipQuestion() {
+  const q = QUESTIONS[state.currentQ];
+  state.answers[q.id] = 'skip';
+  nextQuestion();
+}
+
+function markUnsure() {
+  const q = QUESTIONS[state.currentQ];
+  state.answers[q.id] = 'unsure';
+  renderQuestion();
+  document.getElementById('btnNext').disabled = false;
+}
+
+function nextQuestion() {
+  if (state.currentQ < QUESTIONS.length - 1) {
+    state.currentQ++;
+    renderQuestion();
+  } else {
+    computeResults();
+    showPage('results');
+    renderResults();
+  }
+}
+
+function prevQuestion() {
+  if (state.currentQ > 0) {
+    state.currentQ--;
+    renderQuestion();
+  }
+}
+
+// ============================================================
+// MATCHING ALGORITHM
+// ============================================================
+function computeResults() {
+  state.results = CANDIDATES.map(cand => {
+    let totalWeight = 0, matchScore = 0;
+    const issueMatches = {};
+
+    QUESTIONS.forEach(q => {
+      const userAns = state.answers[q.id];
+      if (userAns === undefined || userAns === 'skip') return;
+
+      const weight = 1;
+      totalWeight += weight;
+
+      const candPos = cand.positions[q.id];
+      let userPos = userAns === 'unsure' ? 2 : userAns;
+
+      // Distance 0 = perfect match, 4 = opposite
+      const dist = Math.abs(userPos - candPos);
+      const score = 1 - (dist / 4);
+      matchScore += score * weight;
+
+      issueMatches[q.topic] = dist <= 1 ? 'match' : dist <= 2 ? 'partial' : 'miss';
+    });
+
+    const pct = totalWeight > 0 ? Math.round((matchScore / totalWeight) * 100) : 0;
+    return { ...cand, pct, issueMatches };
+  });
+
+  state.results.sort((a, b) => b.pct - a.pct);
+}
+
+// ============================================================
+// RESULTS RENDERING
+// ============================================================
+function renderResults() {
+  const top = state.results[0];
+
+  // Top match card
+  document.getElementById('topMatchCard').innerHTML = `
+    <div class="top-match-card" style="background: linear-gradient(135deg, ${top.color}, ${top.color}cc)">
+      <div class="top-match-label">&#9733; Your Top Match</div>
+      <div class="top-match-name">${top.name}</div>
+      <div class="top-match-party">${top.party}</div>
+      <div class="top-match-score">${top.pct}<span>% aligned</span></div>
+    </div>
+  `;
+
+  // All candidates
+  const grid = document.getElementById('candidatesGrid');
+  grid.innerHTML = state.results.map((cand, idx) => {
+    const chips = Object.entries(cand.issueMatches).map(([topic, status]) =>
+      `<span class="issue-chip chip-${status}">${topic}</span>`
+    ).join('');
+
+    return `
+      <div class="candidate-card" onclick="openCandidate('${cand.id}')" tabindex="0"
+           onkeydown="if(event.key==='Enter')openCandidate('${cand.id}')">
+        <div class="cand-row1">
+          <div class="cand-info">
+            <div class="cand-avatar" style="background:${cand.color}">${cand.emoji}</div>
+            <div>
+              <div class="cand-name">${cand.name}</div>
+              <div class="cand-party">${cand.party}</div>
+            </div>
+          </div>
+          <div class="cand-score">
+            <div class="cand-pct">${cand.pct}%</div>
+            <div class="cand-pct-label">aligned</div>
+          </div>
+        </div>
+        <div class="alignment-bar">
+          <div class="alignment-fill" style="width:${cand.pct}%;background:${cand.color}"></div>
+        </div>
+        <div class="issue-chips">${chips}</div>
+      </div>
+    `;
+  }).join('');
+
+  // Animate bars after brief delay
+  setTimeout(() => {
+    document.querySelectorAll('.alignment-fill').forEach(el => {
+      el.style.transition = 'width 1s ease';
+    });
+  }, 100);
+}
+
+// ============================================================
+// CANDIDATE DETAIL MODAL
+// ============================================================
+function openCandidate(candId) {
+  const cand = state.results.find(c => c.id === candId);
+  if (!cand) return;
+
+  document.getElementById('modalCandName').textContent = cand.name;
+  document.getElementById('modalCandParty').innerHTML = `
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${cand.color};margin-right:6px;vertical-align:middle;"></span>
+    ${cand.party} &middot; ${cand.pct}% aligned with you
+  `;
+
+  const issueRows = Object.entries(cand.policies).map(([issue, stance]) => {
+    const status = cand.issueMatches[issue];
+    const matchLabel = status === 'match' ? 'Aligns' : status === 'partial' ? 'Partial' : 'Differs';
+    const matchCls = status === 'match' ? 'match-yes' : status === 'partial' ? 'match-partial' : 'match-no';
+    const topicIcon = QUESTIONS.find(q => q.topic === issue)?.icon || '•';
+    return `
+      <div class="policy-row">
+        <div class="policy-icon">${topicIcon}</div>
+        <div style="flex:1">
+          <div class="policy-issue">${issue}</div>
+          <div class="policy-stance">${stance}</div>
+        </div>
+        <div class="match-indicator ${matchCls}">${matchLabel}</div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('modalBody').innerHTML = `
+    <p style="font-size:0.88rem;color:var(--neutral-500);margin-bottom:20px;line-height:1.6;">${cand.bio}</p>
+    <div class="policy-section">
+      <h4>Policy Positions vs Your Answers</h4>
+      ${issueRows}
+    </div>
+    <div style="margin-top:16px;padding:12px 14px;background:var(--neutral-50);border-radius:8px;font-size:0.8rem;color:var(--neutral-500);line-height:1.5;">
+      <strong>Why was this a match?</strong> We compared your answer to each question against this candidate's published policy positions. A score of ${cand.pct}% means your views were closely aligned on most issues, with some differences.
+    </div>
+  `;
+
+  document.getElementById('candidateModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('candidateModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('candidateModal')) closeModal();
+}
+
+// ============================================================
+// ACTIONS
+// ============================================================
+function shareResults() {
+  const top = state.results[0];
+  const text = `I just took the CivicAlign quiz and my top match is ${top.name} (${top.party}) with ${top.pct}% alignment! Find your match at CivicAlign.`;
+
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('Result copied to clipboard! Paste to share.');
+    });
+  } else {
+    showToast('Share: ' + text);
+  }
+}
+
+function retakeQuiz() {
+  state.answers = {};
+  state.currentQ = 0;
+  state.results = [];
+  showPage('quiz');
+  renderQuestion();
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3200);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
